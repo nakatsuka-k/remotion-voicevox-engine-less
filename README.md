@@ -2,6 +2,10 @@
 
 ずんだもん＆めたんの掛け合い紹介動画を簡単に作成できるテンプレートです。
 
+> **このフォークについて** — [nyanko3141592/remotion-voicevox-template](https://github.com/nyanko3141592/remotion-voicevox-template) から、
+> VOICEVOX アプリをローカルで起動しなくても使えるようにしたものです。エンジンの向き先を環境変数 `VOICEVOX_HOST` で切り替えられるので、
+> Cloud Run などに置いた自分の VOICEVOX Engine に繋げば、手元は Node.js だけで動きます。
+
 ![デフォルトの黒板風デザイン](https://img.shields.io/badge/デザイン-黒板風-2d5a3d)
 ![解像度](https://img.shields.io/badge/解像度-1920x1080-blue)
 ![フレームレート](https://img.shields.io/badge/FPS-30-green)
@@ -29,15 +33,24 @@
 ### 2. セットアップ
 
 ```bash
-git clone https://github.com/nyanko3141592/remotion-voicevox-template.git my-video
+git clone https://github.com/nakatsuka-k/remotion-voicevox-engine-less.git my-video
 cd my-video
 npm install
 ```
 
 ### 3. VOICEVOXエンジン
 
-このプロジェクトはデフォルトでクラウド上のVOICEVOXエンジンを使用します。
-向き先は `src/config.ts` の `VOICEVOX_CONFIG.host` で変更できます。
+既定はローカルの `http://localhost:50021` です。リモートのエンジンを使うときは `VOICEVOX_HOST` を指定します。
+
+```bash
+# 例: 自分の Cloud Run に VOICEVOX Engine を立てる（CPU 版）
+gcloud run deploy voicevox-engine --image voicevox/voicevox_engine:cpu-latest \
+  --port 50021 --memory 2Gi --region asia-northeast1 --max-instances 1
+
+VOICEVOX_HOST="https://voicevox-engine-xxxx.a.run.app" npm run voices
+```
+
+Cloud Run の URL は知っていれば誰でも叩けるので、リポジトリなどに書かず、`--max-instances` で上限を付けておくと安心です。
 
 ### 4. プレビューサーバーを起動
 

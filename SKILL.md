@@ -123,7 +123,7 @@ VOICEVOXは英語を正しく発音できません。`text`にカタカナ、`di
 
 ```bash
 # 起動確認
-VOICEVOX_HOST="https://voicevox-engine-865291535277.asia-northeast1.run.app"
+VOICEVOX_HOST="https://<your-voicevox-engine>.run.app"
 curl -s "$VOICEVOX_HOST/version"
 
 # 音声生成

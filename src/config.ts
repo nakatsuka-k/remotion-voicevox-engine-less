@@ -87,7 +87,7 @@ export interface SceneConfig {
 
 // VOICEVOX設定
 export const VOICEVOX_CONFIG = {
-  host: "https://voicevox-engine-865291535277.asia-northeast1.run.app",
+  host: (typeof process !== "undefined" && process.env.VOICEVOX_HOST) || "http://localhost:50021",
   defaultSpeedScale: 1.0,
   defaultPitchScale: 0.0,
   defaultIntonationScale: 1.0,
